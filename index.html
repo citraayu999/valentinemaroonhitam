@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Valentine's Day, Sekar! 💕✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-dark: #120307;
+    --rose-gold: #e8a598;
+    --gold-accent: #f4d06f;
+    --soft-pink: #fbe4e8;
+    --accent-red: #d90429;
+    --glass-bg: rgba(35, 10, 18, 0.65);
+    --glass-border: rgba(232, 165, 152, 0.3);
+    --shadow: 0 35px 70px rgba(0, 0, 0, 0.7);
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+}
+
+.app {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #360a15 0%, #120307 100%);
+    overflow: hidden;
+}
+
+/* DEKORASI BACKGROUND */
+.glow-orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 4, 41, 0.25) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 1;
+    animation: pulseOrb 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseOrb {
+    0% { transform: scale(1) translate(-10%, -10%); }
+    100% { transform: scale(1.3) translate(10%, 10%); }
+}
+
+.petals-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.petal {
+    position: absolute;
+    user-select: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg) scale(1.2); opacity: 0.1; }
+}
+
+/* MUSIC BUTTON */
+.music-btn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999;
+    background: rgba(35, 10, 18, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--rose-gold);
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+/* LAYOUT RESPONSIF CARD */
+.page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.94) translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 85vh;
+    background: var(--glass-bg);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-radius: 32px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    padding: 38px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.card::-webkit-scrollbar { display: none; }
+
+/* TYPOGRAPHY */
+.badge-love {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--gold-accent);
+    background: rgba(244, 208, 111, 0.1);
+    border: 1px solid rgba(244, 208, 111, 0.3);
+    padding: 6px 18px;
+    border-radius: 30px;
+}
+
+.classy-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(34px, 6vmin, 44px);
+    color: var(--soft-pink);
+    text-shadow: 0 0 20px rgba(232, 165, 152, 0.3);
+    line-height: 1.15;
+    margin: 6px 0;
+}
+
+.sub-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 3.5vmin, 20px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+}
+
+.body-text {
+    font-size: clamp(13.5px, 2.5vmin, 15px);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 400;
+}
+
+.btn-classy {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #d90429 0%, #7a0016 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(217, 4, 41, 0.4);
+    transition: all 0.3s ease;
+}
+.btn-classy:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(217, 4, 41, 0.6);
+}
+
+/* FOTO & LIST */
+.photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.photo-item {
+    width: 100%;
+    height: 140px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+.photo-item img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.info-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin: 6px 0;
+    text-align: left;
+}
+
+.info-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-accent);
+    letter-spacing: 1px;
+}
+
+.coupon-box {
+    width: 100%;
+    border: 2px dashed var(--rose-gold);
+    border-radius: 20px;
+    padding: 16px;
+    background: rgba(232, 165, 152, 0.05);
+    margin: 8px 0;
+}
+
+.secret-box {
+    display: none;
+    margin-top: 10px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    border: 1px solid var(--rose-gold);
+    font-size: 14px;
+    color: var(--soft-pink);
+    line-height: 1.6;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* DOTS INDIKATOR SAJA */
+.dots-container {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+}
+.dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: 0.3s;
+}
+.dot.active {
+    background: var(--accent-red);
+    width: 24px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="glow-orb"></div>
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- Audio song.mp3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        <span>🎵</span> <span id="musicText">Sound Off</span>
+    </button>
+
+    <!-- HALAMAN 1 -->
+    <section class="page page1 active" id="page1">
+        <div class="card">
+            <div class="badge-love">Exclusive Invitation</div>
+            
+            <div style="font-size: 42px; filter: drop-shadow(0 0 12px var(--accent-red)); margin: 8px 0;">✨🌹✨</div>
+
+            <div>
+                <div class="classy-title">Happy Valentine's</div>
+                <div class="sub-title">FOR SEKAR ✨</div>
+            </div>
+
+            <p class="body-text">
+                Biar Valentine tahun ini makin berkesan, aku bikin web kecil ini khusus buat kamu. Try clicking below...
+            </p>
+
+            <button class="btn-classy" onclick="handleFirstClick()">Open Invitation ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2 -->
+    <section class="page page2" id="page2">
+        <div class="card">
+            <div class="badge-love">Our Story</div>
+
+            <div class="classy-title" style="font-size: 32px;">Glad I Have You</div>
+
+            <p class="body-text" style="font-style: italic;">
+                "Dari sekian banyak random moments yang udah kita lewati, ngabisin waktu bareng kamu selalu jadi bagian favoritku."
+            </p>
+
+            <div class="info-card" style="text-align: center;">
+                <div class="info-card-title">SPECIALLY MADE BY</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; margin-top: 4px; font-style: italic;">Aditya</div>
+            </div>
+
+            <button class="btn-classy" onclick="nextPage()">Continue ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 3 (Foto format JPG lokal: sekar1.jpg & sekar2.jpg) -->
+    <section class="page page3" id="page3">
+        <div class="card">
+            <div class="badge-love">Sweet Moments</div>
+
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="sekar1.jpg" alt="Memory 1">
+                </div>
+                <div class="photo-item">
+                    <img src="sekar2.jpg" alt="Memory 2">
+                </div>
+            </div>
+
+            <p class="body-text" style="font-size: 13.5px;">
+                Tiap momen bareng kamu seru banget. Thanks for always being there and adding so much color to my days!
+            </p>
+
+            <button class="btn-classy" onclick="nextPage()">Next Page ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 4 -->
+    <section class="page page4" id="page4">
+        <div class="card">
+            <div class="badge-love">Valentine Date Plan</div>
+
+            <div class="info-card">
+                <div class="info-card-title">DATE & TIME</div>
+                <div style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: #fff; margin-top: 4px;">Sabtu, 14 Februari 2026</div>
+                <div style="font-size: 13px; color: var(--rose-gold); margin-top: 2px;">19.00 WIB — Selesai</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">THE AGENDA</div>
+                <div style="font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: #fff; margin-top: 4px;">DOWNTOWN DINNER</div>
+                <div style="font-size: 13px; color: var(--rose-gold); margin-top: 2px;">Dinner, photobox & night ride</div>
+            </div>
+
+            <button class="btn-classy" onclick="nextPage()">Outfit & Rules ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 5 -->
+    <section class="page page5" id="page5">
+        <div class="card">
+            <div class="badge-love">Essentials</div>
+
+            <div class="classy-title" style="font-size: 30px;">Ground Rules</div>
+
+            <div class="info-card">
+                <div class="info-card-title">👗 OUTFIT CODE</div>
+                <div style="font-size: 13.5px; color: #fff; margin-top: 4px;">Pakai baju tersantai & paling bikin kamu makin confident (Accent: Warm Pink / Black)</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">✨ MAIN RULE</div>
+                <div style="font-size: 13.5px; color: #fff; margin-top: 4px;">No overthinking tugas atau kerjaan malam ini. Pure quality time only!</div>
+            </div>
+
+            <button class="btn-classy" onclick="nextPage()">Continue ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 6 -->
+    <section class="page page6" id="page6">
+        <div class="card">
+            <div class="badge-love">Top 3 Things I Love About You</div>
+
+            <div class="info-card">
+                <div class="info-card-title">1. YOUR SMILE</div>
+                <div style="font-size: 13px; color: #fff; margin-top: 2px;">Instantly fixes my bad day, bikin suasana selalu tenang.</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">2. YOUR THOUGHTFULNESS</div>
+                <div style="font-size: 13px; color: #fff; margin-top: 2px;">Perhatian-perhatian kecilmu yang selalu bikin berkesan.</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">3. YOUR HUMOR</div>
+                <div style="font-size: 13px; color: #fff; margin-top: 2px;">Never a dull moment tiap kali ngobrol dan becanda bareng.</div>
+            </div>
+
+            <button class="btn-classy" onclick="nextPage()">Valentine Voucher ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 7 -->
+    <section class="page page7" id="page7">
+        <div class="card">
+            <div class="badge-love">Special Reward</div>
+
+            <div class="coupon-box">
+                <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; color: var(--gold-accent);">VALENTINE VOUCHER</div>
+                <div class="classy-title" style="font-size: 24px; margin: 6px 0;">Free Request Coupon</div>
+                <div style="font-size: 12.5px; color: var(--soft-pink);">Bisa ditukar kapan aja: traktir makan favorit / keliling kota.</div>
+            </div>
+
+            <p class="body-text" style="font-size: 13px;">
+                Voucher ini sifatnya <i>lifetime access</i>, gak akan pernah expired! 🎟️
+            </p>
+
+            <button class="btn-classy" onclick="nextPage()">Next ➔</button>
+        </div>
+    </section>
+
+    <!-- HALAMAN 8 -->
+    <section class="page page8" id="page8">
+        <div class="card">
+            <div class="badge-love">From Adit</div>
+
+            <div class="classy-title" style="font-size: 30px;">See you soon!</div>
+
+            <p class="body-text">
+                Makasih udah baca sampai akhir. Can't wait for tonight!
+            </p>
+
+            <div style="margin: 4px 0;">
+                <div style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--gold-accent);">WITH LOVE,</div>
+                <div class="classy-title" style="font-size: 28px; margin-top: 0;">Aditya</div>
+            </div>
+
+            <button class="btn-classy" id="secretBtn" onclick="toggleSecret()">Pesan Rahasia 💌</button>
+            <div class="secret-box" id="secretBox">
+                "Sekar, makasih ya udah hadir dan bikin hari-hariku jauh lebih berwarna. <i>See you tonight!</i> 🥰✨"
+            </div>
+        </div>
+    </section>
+
+    <!-- DOTS INDIKATOR -->
+    <div class="dots-container">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+</div>
+
+<script>
+/* EFEK KELOPAK BUNGA */
+const petalsContainer = document.getElementById('petalsContainer');
+const items = ['🌸', '💖', '✨', '🌹'];
+for (let i = 0; i < 35; i++) {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.innerText = items[Math.floor(Math.random() * items.length)];
+    petal.style.left = `${Math.random() * 100}%`;
+    petal.style.fontSize = `${Math.random() * 12 + 14}px`;
+    petal.style.animationDuration = `${Math.random() * 5 + 4}s`;
+    petal.style.animationDelay = `${Math.random() * 5}s`;
+    petalsContainer.appendChild(petal);
+}
+
+/* NAVIGASI SLIDER HALAMAN */
+let currentPage = 1;
+const totalPages = 8;
+
+function updatePage() {
+    for (let i = 1; i <= totalPages; i++) {
+        document.getElementById(`page${i}`).classList.remove('active');
+    }
+    document.getElementById(`page${currentPage}`).classList.add('active');
+    
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentPage - 1);
+    });
+}
+
+function nextPage() {
+    currentPage = currentPage < totalPages ? currentPage + 1 : 1;
+    updatePage();
+}
+
+function prevPage() {
+    currentPage = currentPage > 1 ? currentPage - 1 : totalPages;
+    updatePage();
+}
+
+/* KONTROL SWIPE DI HP */
+let touchstartX = 0;
+let touchendX = 0;
+const app = document.querySelector('.app');
+
+app.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
+app.addEventListener('touchend', e => {
+    touchendX = e.changedTouches[0].screenX;
+    if (touchendX < touchstartX - 40) nextPage();
+    if (touchendX > touchstartX + 40) prevPage();
+});
+
+/* TOGGLE PESAN RAHASIA */
+function toggleSecret() {
+    const box = document.getElementById('secretBox');
+    const btn = document.getElementById('secretBtn');
+    if (box.style.display === 'block') {
+        box.style.display = 'none';
+        btn.innerText = 'Pesan Rahasia 💌';
+    } else {
+        box.style.display = 'block';
+        btn.innerText = 'Tutup Pesan ✨';
+    }
+}
+
+/* MUSIK & AUTOPLAY HANDLER */
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+const musicText = document.getElementById('musicText');
+let isMusicPlaying = false;
+
+function toggleMusic() {
+    if (audio.paused) {
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            musicText.innerText = "Sound On";
+            musicBtn.style.borderColor = "#ffffff";
+        }).catch(err => {
+            console.log("Gagal memutar audio:", err);
+        });
+    } else {
+        audio.pause();
+        isMusicPlaying = false;
+        musicText.innerText = "Sound Off";
+        musicBtn.style.borderColor = "var(--glass-border)";
+    }
+}
+
+/* Fungsi saat tombol 'Open Invitation' diklik pertama kali */
+function handleFirstClick() {
+    // Coba nyalakan musik otomatis saat tombol pertama ditekan agar lolos kebijakan browser
+    if (!isMusicPlaying) {
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            musicText.innerText = "Sound On";
+            musicBtn.style.borderColor = "#ffffff";
+        }).catch(e => {
+            console.log("Autoplay dicegah browser, silakan klik tombol musik manual.");
+        });
+    }
+    nextPage();
+}
+</script>
+
+</body>
+</html>
